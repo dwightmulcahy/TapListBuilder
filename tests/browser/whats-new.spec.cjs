@@ -36,6 +36,11 @@ test("after an upgrade the new release notes open once",async({page})=>{
   await page.getByRole("button",{name:"What's new"}).click();
   await expect(dlg).toBeVisible();
   await expect(dlg).toContainText("v1.3.0");
+  await dlg.locator(".wn-ok").click();
+  await expect(dlg).toBeHidden();
+  // the version badge next to the title opens the same dialog
+  await page.locator("#appVersionBadge").click();
+  await expect(dlg).toBeVisible();
 });
 
 test("breaking changes, internal-only releases and the close button",async({page})=>{
