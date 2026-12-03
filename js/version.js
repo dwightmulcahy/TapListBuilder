@@ -1,4 +1,4 @@
-// Shared build metadata for the title badge and Help > About.
+// Shared build metadata for the title badge (opens What's new) and Help > About.
 // The image's Docker tag is not available to the browser; version.json must
 // contain the version baked into the image at build time.
 (function (global) {
@@ -66,8 +66,8 @@
     try {
       const info = await load();
       badge.textContent = badgeText(info);
-      badge.title = aboutText(info);
-      badge.href = versionUrl(info);
+      // clicking opens "What's new" (data-whats-new → js/whats-new.js)
+      badge.title = "What's new · " + aboutText(info);
       badge.hidden = false;
     } catch (error) {
       badge.hidden = true;
