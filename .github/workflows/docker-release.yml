@@ -129,7 +129,7 @@ jobs:
     name: Publish tagged Docker image
     if: startsWith(github.ref, 'refs/tags/')
     needs: validate
-    uses: dwightmulcahy/repo-template/.github/workflows/reusable-docker-publish.yml@f508f4b91a429dcbe7cfa6cdb6205f8d90f28042
+    uses: dwightmulcahy/repo-template/.github/workflows/reusable-docker-publish.yml@2e8520991ede1a98f8a1634cc3d5eb222684ab0e
     with:
       image: dwightmulcahy/taplistbuilder
       tag: ${{ github.ref_name }}
