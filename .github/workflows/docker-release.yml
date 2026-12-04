@@ -156,7 +156,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Generate conventional release notes
-        uses: dwightmulcahy/repo-template/.github/actions/release-notes@f508f4b91a429dcbe7cfa6cdb6205f8d90f28042
+        uses: dwightmulcahy/repo-template/.github/actions/release-notes@2e8520991ede1a98f8a1634cc3d5eb222684ab0e
         with:
           tag: ${{ github.ref_name }}
           project-name: "TapListBuilder"
