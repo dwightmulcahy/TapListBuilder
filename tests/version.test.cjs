@@ -62,21 +62,28 @@ test("a failed metadata request can be retried", async () => {
   assert.equal(attempts, 2);
 });
 
-test("clickable version links to its exact release tag", async () => {
+test("version badge opens What's new instead of linking away", async () => {
   const {client, badge} = createVersionClient();
   await client.updateBadge();
-  assert.equal(badge.href, "https://github.com/dwightmulcahy/TapListBuilder/releases/tag/v1.2.3");
+  assert.equal(badge.href, "");
+  assert.match(badge.title, /^What's new · Version v1\.2\.3/);
+  assert.match(fs.readFileSync(path.join(__dirname, "../index.html"), "utf8"),
+    /<button type="button" id="appVersionBadge" class="app-version" data-whats-new /);
+});
+
+test("release URLs point at the exact release tag", () => {
+  const {client} = createVersionClient();
   assert.equal(client.versionUrl({version: "v2.0.1"}), "https://github.com/dwightmulcahy/TapListBuilder/releases/tag/v2.0.1");
   assert.equal(client.versionUrl({version: "1.2.3+build.4"}), "https://github.com/dwightmulcahy/TapListBuilder/releases/tag/v1.2.3");
 });
 
-test("development builds link to their commit, with a safe fallback", async () => {
+test("development build URLs point at their commit, with a safe fallback", async () => {
   const {client, badge} = createVersionClient(async () => ({
     ok: true,
     json: async () => ({version: "dev", sha: "abcdef0123456789"})
   }));
   await client.updateBadge();
-  assert.equal(badge.href, "https://github.com/dwightmulcahy/TapListBuilder/commit/abcdef0123456789");
+  assert.equal(client.versionUrl({version: "dev", sha: "abcdef0123456789"}), "https://github.com/dwightmulcahy/TapListBuilder/commit/abcdef0123456789");
   assert.equal(badge.textContent, "dev-abcdef0");
   assert.equal(client.versionUrl({version: "dev", sha: "unknown"}), "https://github.com/dwightmulcahy/TapListBuilder/releases");
 });
