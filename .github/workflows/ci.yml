@@ -35,7 +35,7 @@ jobs:
 
   docker-smoke:
     name: Shared Docker build verification
-    uses: dwightmulcahy/repo-template/.github/workflows/reusable-docker-smoke.yml@2e8520991ede1a98f8a1634cc3d5eb222684ab0e
+    uses: dwightmulcahy/repo-template/.github/workflows/reusable-docker-smoke.yml@771fd24765550893629949cb4cd3a27359a4d3e2
     with:
       image: taplistbuilder:ci
       smoke-command: |
